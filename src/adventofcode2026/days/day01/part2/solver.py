@@ -1,2 +1,2 @@
-def day1(input: str) -> int:
+def solver(input: str) -> int:
     return len(input)

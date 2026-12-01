@@ -30,16 +30,15 @@ def main():
     args = parser.parse_args()
 
     module_name = f"adventofcode2026.days.day{args.day:02d}.part{args.part}.solver"
-    func_name = f"day{args.day}"
     try:
         module = importlib.import_module(module_name)
     except ModuleNotFoundError:
         parser.error(
             f"no solver found for day {args.day} part {args.part} ({module_name})"
         )
-    solver = getattr(module, func_name, None)
+    solver = getattr(module, "solver", None)
     if solver is None:
-        parser.error(f"{module_name} has no function {func_name}()")
+        parser.error(f"{module_name} has no function 'solver()'")
 
     try:
         with open(args.input, encoding="utf-8") as input_file:
