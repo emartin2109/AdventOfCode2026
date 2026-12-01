@@ -7,9 +7,6 @@ def solver(data: str) -> int:
     ids = map(int, re.findall(r"\d+", data))
 
     for nb in ids:
-        if nb in d:
-            d[nb] += 1
-        else:
-            d[nb] = 1
+        d[nb] = d.get(nb, 0) + 1
 
     return math.prod(a for a, _ in sorted(d.items(), key=lambda t: t[1])[:3])
