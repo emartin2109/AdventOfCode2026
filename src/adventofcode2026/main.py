@@ -3,7 +3,7 @@ import importlib
 from pathlib import Path
 
 MIN_DAY = 1
-MAX_DAY = 25
+MAX_DAY = 12
 
 
 def day_number(value: str) -> int:
