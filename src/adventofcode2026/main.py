@@ -42,9 +42,9 @@ def main():
 
     try:
         with open(args.input, encoding="utf-8") as input_file:
-            input = input_file.read()
+            data = input_file.read()
     except OSError as e:
         parser.error(f"cannot read input file: {e}")
 
     print(f"day {args.day} part {args.part} solution:")
-    print(solver(input))
+    print(solver(data))
